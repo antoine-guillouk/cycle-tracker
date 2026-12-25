@@ -7,6 +7,12 @@ who agreed to share it with you.
 Beyond Garmin itself, there is no account, no cloud service and no analytics: your Mac reads Garmin
 Connect and encrypts the result, and your browser decrypts it.
 
+<p align="center">
+  <img src="docs/screenshot.png" width="360" alt="The app with invented data: a ring showing cycle day 10, follicular phase, the next period and the dates of each phase">
+</p>
+
+*Screenshot with invented data. The interface is in French.*
+
 ## Before you use it
 
 - **Consent.** If the cycle is not yours, only use it with the informed agreement of the person it
@@ -28,9 +34,20 @@ The interface is in French.
 
 ## How it works
 
-```
-Garmin ──daily, read-only──► sync/ (Python, Mac) ──encrypted file──► web/ (Svelte, your browser)
-                             tokens + key in macOS Keychain          decrypts, derives day and phase
+```mermaid
+flowchart LR
+    garmin[Garmin Connect]
+    subgraph mac[Your Mac]
+        sync["sync/ (Python)"]
+        keychain[("macOS Keychain<br>tokens + key")]
+        file[("encrypted file")]
+    end
+    web["web/ (Svelte, your browser)<br>decrypts, derives day and phase"]
+
+    garmin -->|daily, read-only| sync
+    keychain --> sync
+    sync --> file
+    file --> web
 ```
 
 - The sync ships facts (cycle starts, lengths, fertile window), and the browser works out the day and
