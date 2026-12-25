@@ -1,0 +1,41 @@
+# How the app is served, shared by the Pi (Caddyfile) and the Mac rehearsal (Caddyfile.mac).
+# See docs/pi-setup.md.
+#
+# The directories come from the environment, so nothing about the host is written here:
+#   APP_DIR    the built app (web/dist)
+#   DATA_DIR   the directory holding the encrypted file
+#   DATA_FILE  its name there (default: cycle-data.bin, the name the sync pushes)
+#
+# There is no `log` directive on purpose: Caddy then keeps no access log, so the server does not
+# record when the app is opened.
+
+(app) {
+	header {
+		# The page's own policy (web/src/lib/csp.ts) plus frame-ancestors, which only a header can
+		# set. A test keeps the two in step.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	# The encrypted file, and nothing else from its directory. Never cached: the app always asks
+	# for the latest one.
+	handle /data.bin {
+		root * "{$DATA_DIR}"
+		rewrite * /{$DATA_FILE:cycle-data.bin}
+		header Cache-Control no-store
+		file_server
+	}
+
+	handle {
+		root * "{$APP_DIR}"
+		# The page is checked with the server at each opening, so a new deploy shows at once.
+		# The files under /assets/ have a hash in their name and never change.
+		header / Cache-Control no-cache
+		header /index.html Cache-Control no-cache
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+		header /manifest.webmanifest Content-Type application/manifest+json
+		file_server
+	}
+}

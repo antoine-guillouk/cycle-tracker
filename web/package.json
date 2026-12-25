@@ -1,0 +1,26 @@
+{
+  "name": "cycle-tracker-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "preview:real": "vite build && CYCLE_DATA_FILE=\"$HOME/Library/Application Support/cycle-tracker/cycle-data.bin\" vite preview",
+    "test": "vitest run",
+    "check:garmin": "vitest run --config vitest.garmin.config.ts",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "icons": "node scripts/make_icons.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@tsconfig/svelte": "^5.0.8",
+    "@types/node": "^26.6.3",
+    "svelte": "^5.57.1",
+    "svelte-check": "^4.7.6",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.2",
+    "vitest": "^5.0.3"
+  }
+}

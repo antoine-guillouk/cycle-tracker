@@ -1,0 +1,13 @@
+# The Mac rehearsal: plain HTTP on this machine only. `tailscale serve` puts HTTPS in front of it
+# and makes it reachable from the tailnet, so nothing listens on the home network.
+# See docs/pi-setup.md.
+{
+	admin off
+}
+
+import app.caddy
+
+:8080 {
+	bind 127.0.0.1
+	import app
+}

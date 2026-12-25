@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.cycle-tracker.sync</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>{{UV}}</string>
+    <string>run</string>
+    <string>python</string>
+    <string>-m</string>
+    <string>scripts.cycle_sync</string>
+    <string>run</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>{{SYNC_DIR}}</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <!-- Where the encrypted file is pushed after a sync: a host alias of the ssh configuration.
+         Empty: the job does not push. -->
+    <key>CYCLE_PUSH_TARGET</key>
+    <string>{{PUSH_TARGET}}</string>
+  </dict>
+
+  <!-- Every day at 08:00. A slot missed while the Mac sleeps runs on wake. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>8</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <!-- Also at login, to catch up after the Mac was off. No KeepAlive: the job never retries. -->
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>ProcessType</key>
+  <string>Background</string>
+
+  <!-- The job prints booleans and exception type names only. -->
+  <key>StandardOutPath</key>
+  <string>{{LOG_DIR}}/sync.log</string>
+  <key>StandardErrorPath</key>
+  <string>{{LOG_DIR}}/sync.log</string>
+</dict>
+</plist>

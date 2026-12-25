@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv sync:*)",
+      "Bash(uv run pytest:*)",
+      "Bash(uv run ruff:*)",
+      "Bash(uv run python -m scripts.check_model)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(**/.local/**)",
+      "Edit(**/.local/**)",
+      "Write(**/.local/**)",
+      "Read(**/garmin_tokens*)",
+      "Edit(**/garmin_tokens*)",
+      "Write(**/garmin_tokens*)",
+      "Read(**/*_dump.json)",
+      "Edit(**/*_dump.json)",
+      "Write(**/*_dump.json)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Write(**/.env)",
+      "Write(**/.env.*)",
+      "Bash(uv run python -m scripts.garmin_spike:*)",
+      "Bash(uv run python -m scripts.cycle_sync show-key:*)",
+      "Bash(uv run python -m scripts.cycle_sync import-tokens:*)",
+      "Read(~/.ssh/**)",
+      "Edit(~/.ssh/**)",
+      "Write(~/.ssh/**)",
+      "Bash(ssh:*)",
+      "Bash(sftp:*)",
+      "Bash(scp:*)",
+      "Bash(rsync:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|Bash|Grep|Glob|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_health_data.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

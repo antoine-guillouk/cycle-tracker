@@ -1,0 +1,58 @@
+/* Calm, warm palette. The four phase colours are categorical hues in cycle order (menstrual,
+   follicular, fertile, luteal), validated with the dataviz validator against the surface they are
+   drawn on: light on --surface #fffcf9, dark on --surface #262020. The dark values are selected
+   for the dark surface, not derived from the light ones. Status colours stay for status. */
+:root {
+  color-scheme: light dark;
+  --bg: #f7f1ec;
+  --surface: #fffcf9;
+  --border: #e8ddd5;
+  --text: #2b2422;
+  --muted: #6b5f59;
+  --accent: #8f3a4f;
+  --on-accent: #ffffff;
+  --error: #a8281f;
+  --warn-bg: #fbeccd;
+  --warn-text: #5e3d00;
+  --track: #d9cec7;
+  --phase-menstrual: #c0566b;
+  --phase-follicular: #b8832a;
+  --phase-fertile: #27998a;
+  --phase-luteal: #7b6bb5;
+  --phase-unknown: #9c908a;
+  --shadow: 0 1px 2px rgb(60 40 30 / 6%), 0 8px 32px rgb(60 40 30 / 5%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1516;
+    --surface: #262020;
+    --border: #3d3435;
+    --text: #f3ebe7;
+    --muted: #b5a9a4;
+    --accent: #e08a9f;
+    --on-accent: #2a0f1a;
+    --error: #ff9a90;
+    --warn-bg: #3d2f12;
+    --warn-text: #ffd98a;
+    --track: #4a4041;
+    --phase-menstrual: #cc6580;
+    --phase-follicular: #b8862a;
+    --phase-fertile: #2a9d8b;
+    --phase-luteal: #8070c8;
+    --phase-unknown: #7f7570;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.45;
+}

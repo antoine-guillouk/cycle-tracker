@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- The page background of app.css, so the bar around an installed app matches it. -->
+    <meta name="theme-color" content="#f7f1ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1516" media="(prefers-color-scheme: dark)" />
+    <!-- The name and icon show on the Home Screen: neutral on purpose (ADR 0012). -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Orbite</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+# The Pi: serves the app over HTTPS under its Tailscale name. Caddy gets the certificate for a
+# *.ts.net name from the local Tailscale daemon by itself. See docs/pi-setup.md.
+#
+#   SITE_NAME  the Pi's full Tailscale name, as shown by `tailscale status`
+{
+	# No admin endpoint: nothing can change the configuration while Caddy runs. A new
+	# configuration needs a restart, not a reload.
+	admin off
+}
+
+import app.caddy
+
+{$SITE_NAME} {
+	import app
+}

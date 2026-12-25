@@ -1,0 +1,28 @@
+# Health data and Garmin tokens: never commit
+.local/
+garmin_tokens*.json
+*_dump.json
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Frontend
+node_modules/
+dist/
+
+# Claude Code (personal, not shared)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# macOS
+.DS_Store
+
+# Claude Code subagent worktrees (temporary)
+.claude/worktrees/
